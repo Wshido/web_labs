@@ -1,0 +1,244 @@
+/* =========================================================
+   Стили страницы «Мои заказы» и модальных окон.
+   ========================================================= */
+
+.orders {
+  padding-top: 30px;
+}
+
+.orders__empty {
+  padding: 30px;
+
+  background-color: var(--card);
+  border-radius: 25px;
+
+  font-size: 18px;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------------------------------------------------------
+   Карточка заказа
+   --------------------------------------------------------- */
+
+.order-card {
+  padding: 25px 30px;
+
+  background-color: var(--card);
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.order-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 12px;
+}
+
+.order-card__number {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.order-card__date {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.order-card__composition {
+  margin-bottom: 14px;
+  font-size: 17px;
+}
+
+.order-card__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 35px;
+
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.order-card__label {
+  font-weight: 700;
+}
+
+.order-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Маленькие кнопки в карточке заказа */
+.button--small {
+  padding: 8px 20px;
+  font-size: 14px;
+}
+
+.button--danger {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.button--danger:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------
+   Модальные окна
+   --------------------------------------------------------- */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+/* hidden должен скрывать окно, несмотря на display: flex */
+.modal[hidden] {
+  display: none;
+}
+
+.modal__content {
+  position: relative;
+
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  padding: 35px;
+  overflow-y: auto;
+
+  background-color: var(--card);
+  border-radius: 25px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal__content--form {
+  max-width: 560px;
+}
+
+.modal__title {
+  margin-bottom: 20px;
+  padding-right: 35px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.modal__text {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+/* Крестик в правом верхнем углу */
+.modal__close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+
+  padding: 0;
+  background: none;
+  border: none;
+
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 34px;
+  line-height: 1;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.modal__close:hover {
+  color: var(--accent);
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+/* ---------------------------------------------------------
+   Содержимое окна «Подробнее»
+   --------------------------------------------------------- */
+
+.details-list {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 10px 20px;
+
+  font-size: 16px;
+}
+
+.details-list dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.details-list dd {
+  margin: 0;
+}
+
+.details-dishes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------------------------------------------------------
+   Адаптивность
+   --------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .order-card {
+    padding: 20px;
+  }
+
+  .order-card__head {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .modal__content {
+    padding: 25px 20px;
+  }
+
+  .details-list {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .details-list dd {
+    margin-bottom: 10px;
+  }
+
+  .modal__actions {
+    justify-content: stretch;
+  }
+
+  .modal__actions .button {
+    flex: 1 1 auto;
+  }
+}

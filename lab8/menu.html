@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Собрать ланч — ЛанчТайм</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__container">
+      <a class="logo" href="index.html">ЛанчТайм</a>
+
+      <nav class="nav">
+        <a class="nav__link" href="index.html">Главная</a>
+        <a class="nav__link nav__link--active" href="menu.html">Собрать ланч</a>
+        <a class="nav__link" href="checkout.html">Оформить заказ</a>
+        <a class="nav__link" href="index.html#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <h1 class="page-title">Собрать ланч</h1>
+      <p class="page-subtitle">
+        Выберите блюда из меню — мы сразу посчитаем стоимость заказа.
+      </p>
+
+      <!-- Этот блок показывается, только если API недоступно -->
+      <p class="api-error" id="api-error" hidden>
+        Не удалось загрузить меню с сервера, поэтому показаны сохранённые данные.
+      </p>
+    </div>
+
+    <!--
+      Секции с блюдами. Внутри каждой секции находятся:
+      - блок фильтров (кнопки с data-kind);
+      - пустой контейнер, который заполняется карточками из JavaScript.
+      Сами карточки в HTML не хранятся — они создаются динамически.
+    -->
+    <section class="menu-section container" id="soups">
+      <h2 class="section-title">Выберите суп</h2>
+
+      <div class="filters" data-category="soup">
+        <button class="filter" type="button" data-kind="fish">Рыбный</button>
+        <button class="filter" type="button" data-kind="meat">Мясной</button>
+        <button class="filter" type="button" data-kind="veg">Вегетарианский</button>
+      </div>
+
+      <div class="dishes" data-category="soup"></div>
+    </section>
+
+    <section class="menu-section container" id="main-courses">
+      <h2 class="section-title">Выберите главное блюдо</h2>
+
+      <div class="filters" data-category="main_course">
+        <button class="filter" type="button" data-kind="fish">Рыбное</button>
+        <button class="filter" type="button" data-kind="meat">Мясное</button>
+        <button class="filter" type="button" data-kind="veg">Вегетарианское</button>
+      </div>
+
+      <div class="dishes" data-category="main_course"></div>
+    </section>
+
+    <section class="menu-section container" id="salads">
+      <h2 class="section-title">Выберите салат или стартер</h2>
+
+      <div class="filters" data-category="salad">
+        <button class="filter" type="button" data-kind="fish">Рыбный</button>
+        <button class="filter" type="button" data-kind="meat">Мясной</button>
+        <button class="filter" type="button" data-kind="veg">Вегетарианский</button>
+      </div>
+
+      <div class="dishes" data-category="salad"></div>
+    </section>
+
+    <section class="menu-section container" id="drinks">
+      <h2 class="section-title">Выберите напиток</h2>
+
+      <div class="filters" data-category="drink">
+        <button class="filter" type="button" data-kind="cold">Холодный</button>
+        <button class="filter" type="button" data-kind="hot">Горячий</button>
+      </div>
+
+      <div class="dishes" data-category="drink"></div>
+    </section>
+
+    <section class="menu-section container" id="desserts">
+      <h2 class="section-title">Выберите десерт</h2>
+
+      <div class="filters" data-category="dessert">
+        <button class="filter" type="button" data-kind="small">Маленькая порция</button>
+        <button class="filter" type="button" data-kind="medium">Средняя порция</button>
+        <button class="filter" type="button" data-kind="large">Большая порция</button>
+      </div>
+
+      <div class="dishes" data-category="dessert"></div>
+    </section>
+
+    <!--
+      Блок с готовыми вариантами ланча.
+      Пользователь может собрать заказ, совпадающий с одним из этих вариантов.
+    -->
+    <section class="lunches container" id="lunches">
+      <h2 class="section-title">Варианты ланча</h2>
+      <p class="lunches__text">
+        Можно собрать любой из готовых вариантов или добавить десерт к любому из них.
+      </p>
+
+      <div class="lunches__grid">
+
+        <article class="lunch-card">
+          <h3 class="lunch-card__title">Ланч № 1</h3>
+
+          <div class="lunch-card__dishes">
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/soup.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Суп</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/main.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Главное блюдо</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/salad.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Салат</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/drink.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Напиток</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lunch-card">
+          <h3 class="lunch-card__title">Ланч № 2</h3>
+
+          <div class="lunch-card__dishes">
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/soup.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Суп</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/main.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Главное блюдо</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/drink.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Напиток</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lunch-card">
+          <h3 class="lunch-card__title">Ланч № 3</h3>
+
+          <div class="lunch-card__dishes">
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/soup.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Суп</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/salad.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Салат</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/drink.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Напиток</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lunch-card">
+          <h3 class="lunch-card__title">Ланч № 4</h3>
+
+          <div class="lunch-card__dishes">
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/main.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Главное блюдо</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/salad.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Салат</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/drink.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Напиток</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lunch-card">
+          <h3 class="lunch-card__title">Ланч № 5</h3>
+
+          <div class="lunch-card__dishes">
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/main.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Главное блюдо</p>
+            </div>
+            <div class="lunch-dish">
+              <img class="lunch-dish__icon" src="images/drink.png" width="64" height="64" alt="">
+              <p class="lunch-dish__name">Напиток</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Отдельный блок с информацией о десертах -->
+      <div class="lunch-dessert">
+        <img class="lunch-dessert__icon" src="images/dessert.png" width="64" height="64" alt="">
+        <div>
+          <p class="lunch-dessert__title">Десерт</p>
+          <p class="lunch-dessert__note">Можно добавить к любому варианту ланча</p>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Панель перехода к оформлению заказа.
+      Она закреплена внизу экрана (position: sticky) и видна, только если в заказе есть блюда.
+    -->
+    <div class="order-panel" id="order-panel" hidden>
+      <div class="order-panel__inner container">
+        <p class="order-panel__text">
+          Стоимость заказа: <span class="order-panel__total" id="order-panel-total">0</span> ₽
+        </p>
+
+        <!-- Ссылка становится активной, когда состав заказа подходит одному из комбо -->
+        <a class="button order-panel__link" id="checkout-link" href="checkout.html">
+          Перейти к оформлению
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__container">
+      <div class="footer__block">
+        <p class="footer__title">ЛанчТайм</p>
+        <p>Доставка бизнес-ланчей в Москве</p>
+      </div>
+
+      <div class="footer__block">
+        <p class="footer__title">Контакты</p>
+        <p>
+          Телефон:
+          <a class="footer__link" href="tel:+74951234567">+7&nbsp;(495)&nbsp;123&#8209;45&#8209;67</a>
+        </p>
+        <p>
+          Почта:
+          <a class="footer__link" href="mailto:hello@lanchtim.ru">hello@lanchtim.ru</a>
+        </p>
+      </div>
+
+      <div class="footer__block">
+        <p class="footer__title">Адрес</p>
+        <p>Москва, ул. Прянишникова, 2А</p>
+        <p>Ежедневно с 7:00 до 23:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Сначала подключаем резервные данные и модуль API, затем основной скрипт страницы -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/combo.js"></script>
+  <script src="js/notification.js"></script>
+  <script src="js/dishes-fallback.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

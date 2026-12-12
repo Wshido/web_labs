@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Собрать ланч — ЛанчТайм</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__container">
+      <a class="logo" href="index.html">ЛанчТайм</a>
+
+      <nav class="nav">
+        <a class="nav__link" href="index.html">Главная</a>
+        <a class="nav__link nav__link--active" href="menu.html">Собрать ланч</a>
+        <a class="nav__link" href="index.html#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <h1 class="page-title">Собрать ланч</h1>
+      <p class="page-subtitle">
+        Выберите блюда из меню — мы сразу посчитаем стоимость заказа.
+      </p>
+    </div>
+
+    <!--
+      Секции с блюдами. Внутри каждой секции находится пустой контейнер,
+      который заполняется карточками из JavaScript (файл js/menu.js).
+      Именно поэтому в HTML нет самих карточек — по заданию они создаются динамически.
+    -->
+    <section class="menu-section container" id="soups">
+      <h2 class="section-title">Выберите суп</h2>
+      <div class="dishes" data-category="soup"></div>
+    </section>
+
+    <section class="menu-section container" id="main-courses">
+      <h2 class="section-title">Выберите главное блюдо</h2>
+      <div class="dishes" data-category="main_course"></div>
+    </section>
+
+    <section class="menu-section container" id="drinks">
+      <h2 class="section-title">Выберите напиток</h2>
+      <div class="dishes" data-category="drink"></div>
+    </section>
+
+    <!-- Блок с формой заказа -->
+    <section class="order container" id="order">
+      <h2 class="section-title">Сделать заказ</h2>
+
+      <!--
+        Форма отправляется методом POST на httpbin.org.
+        Выбранные блюда хранятся в скрытых полях soup, main_course и drink —
+        туда JavaScript записывает keyword выбранного блюда.
+      -->
+      <form class="order-form" action="https://httpbin.org/post" method="post">
+
+        <div class="order-form__column order-form__column--order">
+          <h3 class="order-form__subtitle">Ваш заказ</h3>
+
+          <!-- Сюда JavaScript выводит выбранные блюда и итоговую стоимость -->
+          <div class="order-list" id="order-list"></div>
+
+          <p class="order-total" id="order-total" hidden>
+            Стоимость заказа: <span class="order-total__value" id="order-total-value">0</span> ₽
+          </p>
+
+          <!--
+            Скрытые поля формы. В них записываются keyword блюд,
+            чтобы на сервер отправлялись названия на латинице.
+          -->
+          <input type="hidden" name="soup" id="order-soup" value="">
+          <input type="hidden" name="main_course" id="order-main" value="">
+          <input type="hidden" name="drink" id="order-drink" value="">
+
+          <div class="form__row">
+            <label class="form__label" for="comment">Комментарий к заказу</label>
+            <textarea class="form__input form__textarea" id="comment" name="comment"
+                      rows="4" placeholder="Например: без лука, позвонить за 10 минут"></textarea>
+          </div>
+        </div>
+
+        <div class="order-form__column">
+          <h3 class="order-form__subtitle">Данные клиента</h3>
+
+          <div class="form__row">
+            <label class="form__label" for="full-name">Имя</label>
+            <input class="form__input" id="full-name" name="full_name" type="text"
+                   placeholder="Иван Иванов" required>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="email">Email</label>
+            <input class="form__input" id="email" name="email" type="email"
+                   placeholder="ivan@example.com" required>
+          </div>
+
+          <div class="form__row form__row--checkbox">
+            <input class="form__checkbox" id="subscribe" name="subscribe" type="checkbox" value="1" checked>
+            <label class="form__label form__label--checkbox" for="subscribe">
+              Хочу получать новости и скидки на почту
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="phone">Телефон</label>
+            <input class="form__input" id="phone" name="phone" type="tel"
+                   placeholder="+7 (999) 123-45-67" required>
+          </div>
+
+          <div class="form__row">
+            <label class="form__label" for="address">Адрес доставки</label>
+            <input class="form__input" id="address" name="delivery_address" type="text"
+                   placeholder="ул. Прянишникова, 2А, офис 310" required>
+          </div>
+
+          <fieldset class="form__fieldset">
+            <legend class="form__label">Когда доставить заказ</legend>
+
+            <div class="form__radio">
+              <input class="form__radio-input" id="delivery-now" name="delivery_type"
+                     type="radio" value="now" checked required>
+              <label class="form__label form__label--radio" for="delivery-now">Как можно скорее</label>
+            </div>
+
+            <div class="form__radio">
+              <input class="form__radio-input" id="delivery-time-type" name="delivery_type"
+                     type="radio" value="by_time">
+              <label class="form__label form__label--radio" for="delivery-time-type">Ко времени</label>
+            </div>
+          </fieldset>
+
+          <div class="form__row">
+            <label class="form__label" for="delivery-time">Укажите время доставки</label>
+            <input class="form__input" id="delivery-time" name="delivery_time" type="time"
+                   min="07:00" max="23:00" step="300">
+          </div>
+
+          <div class="form__buttons">
+            <button class="button button--secondary" type="reset">Очистить</button>
+            <button class="button" type="submit">Отправить заказ</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__container">
+      <div class="footer__block">
+        <p class="footer__title">ЛанчТайм</p>
+        <p>Доставка бизнес-ланчей в Москве</p>
+      </div>
+
+      <div class="footer__block">
+        <p class="footer__title">Контакты</p>
+        <p>
+          Телефон:
+          <a class="footer__link" href="tel:+74951234567">+7&nbsp;(495)&nbsp;123&#8209;45&#8209;67</a>
+        </p>
+        <p>
+          Почта:
+          <a class="footer__link" href="mailto:hello@lanchtim.ru">hello@lanchtim.ru</a>
+        </p>
+      </div>
+
+      <div class="footer__block">
+        <p class="footer__title">Адрес</p>
+        <p>Москва, ул. Прянишникова, 2А</p>
+        <p>Ежедневно с 7:00 до 23:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Сначала подключаем массив блюд, затем скрипт, который его отображает -->
+  <script src="js/dishes.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

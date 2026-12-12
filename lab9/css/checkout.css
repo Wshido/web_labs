@@ -1,0 +1,125 @@
+/* =========================================================
+   Стили страницы «Оформить заказ».
+   ========================================================= */
+
+.checkout {
+  padding-top: 10px;
+}
+
+.checkout__section {
+  padding-top: 45px;
+}
+
+/* Карточки состава заказа */
+.checkout__dishes {
+  margin-top: 20px;
+}
+
+/* Сообщение о пустом заказе */
+.checkout__empty {
+  padding: 30px;
+  background-color: var(--card);
+  border-radius: 25px;
+  font-size: 18px;
+}
+
+/* ---------------------------------------------------------
+   Форма оформления заказа
+   --------------------------------------------------------- */
+
+.checkout-form {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 45px;
+
+  margin-top: 20px;
+  padding: 40px;
+
+  background-color: var(--card);
+  border-radius: 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+}
+
+.checkout-form__summary {
+  padding-right: 35px;
+  border-right: 1px solid var(--border);
+}
+
+.checkout-form__subtitle {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.checkout-summary__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.checkout-summary__name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.checkout-summary__price {
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Текст «Не выбран» для пустой категории */
+.checkout-summary__empty {
+  color: var(--muted);
+  font-size: 16px;
+  font-style: italic;
+}
+
+.checkout-form__total {
+  margin-top: 25px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.checkout-form__total-value {
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------
+   Адаптивность
+   --------------------------------------------------------- */
+
+@media (max-width: 800px) {
+  .checkout__dishes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .checkout-form {
+    grid-template-columns: 1fr;
+    padding: 30px;
+    gap: 25px;
+  }
+
+  .checkout-form__summary {
+    padding-right: 0;
+    padding-bottom: 25px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout__dishes {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-form {
+    padding: 22px;
+  }
+}

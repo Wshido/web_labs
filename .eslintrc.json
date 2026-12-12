@@ -1,0 +1,36 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2022": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "script"
+  },
+  "globals": {
+    "dishes": "writable",
+    "API_KEY": "readonly",
+    "API_BASE_URL": "readonly",
+    "ORDERS_API_URL": "readonly",
+    "DISHES_API_URL": "readonly",
+    "fallbackDishes": "readonly",
+    "loadDishes": "readonly",
+    "getSavedOrder": "readonly",
+    "saveOrder": "readonly",
+    "clearSavedOrder": "readonly",
+    "getDemoOrders": "readonly",
+    "saveDemoOrders": "readonly",
+    "addDemoOrder": "readonly",
+    "getComboError": "readonly",
+    "showNotification": "readonly",
+    "loadOrders": "readonly",
+    "updateOrderOnServer": "readonly",
+    "deleteOrderOnServer": "readonly"
+  },
+  "rules": {
+    "no-redeclare": "off",
+    "no-unused-vars": ["error", { "vars": "local", "args": "after-used" }]
+  }
+}

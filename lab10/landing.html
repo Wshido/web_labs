@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О компании — ЛанчТайм</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5: сетка, навбар, карточки, формы и кнопки -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Иконки Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- Собственные стили лендинга. Подключаются после Bootstrap, чтобы их можно было переопределить -->
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- Навигация Bootstrap. Она автоматически сворачивается в кнопку-бургер на телефонах -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand landing-logo" href="landing.html">ЛанчТайм</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+              aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Главная</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="menu.html">Собрать ланч</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="checkout.html">Оформить заказ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="orders.html">Заказы</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="landing.html">О нас</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero-секция: название компании, описание и изображение -->
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="badge hero__badge">Доставка по Москве за 60 минут</span>
+
+            <h1 class="hero__title">
+              Обед, который<br>приезжает сам
+            </h1>
+
+            <p class="hero__text">
+              «ЛанчТайм» готовит бизнес-ланчи каждое утро и привозит их в офис
+              горячими. Соберите свой набор из супа, главного блюда, салата
+              и напитка — остальное мы возьмём на себя.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-accent btn-lg px-4" href="menu.html">
+                Собрать ланч
+              </a>
+              <a class="btn btn-outline-dark btn-lg px-4" href="#contact">
+                Связаться с нами
+              </a>
+            </div>
+
+            <!-- Небольшая статистика под кнопками -->
+            <div class="row hero__stats g-3">
+              <div class="col-4">
+                <p class="hero__stat-value">7:00–23:00</p>
+                <p class="hero__stat-label">работаем каждый день</p>
+              </div>
+              <div class="col-4">
+                <p class="hero__stat-value">60 мин</p>
+                <p class="hero__stat-label">среднее время доставки</p>
+              </div>
+              <div class="col-4">
+                <p class="hero__stat-value">30+</p>
+                <p class="hero__stat-label">блюд в меню</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <img class="hero__image img-fluid"
+                 src="images/lunch.jpg"
+                 alt="Готовый бизнес-ланч из супа, горячего блюда и напитка">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Преимущества компании -->
+    <section class="features py-5" id="features">
+      <div class="container py-4">
+        <div class="row text-center mb-5">
+          <div class="col-lg-8 mx-auto">
+            <h2 class="section-heading">Почему выбирают «ЛанчТайм»</h2>
+            <p class="text-muted mb-0">
+              Мы отвечаем за вкус, свежесть и пунктуальность на каждом этапе.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100 text-center">
+              <span class="feature-card__icon">
+                <i class="bi bi-egg-fried"></i>
+              </span>
+              <h3 class="feature-card__title">Готовим каждое утро</h3>
+              <p class="feature-card__text mb-0">
+                Используем свежие продукты и не замораживаем готовые блюда.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100 text-center">
+              <span class="feature-card__icon">
+                <i class="bi bi-truck"></i>
+              </span>
+              <h3 class="feature-card__title">Привозим за час</h3>
+              <p class="feature-card__text mb-0">
+                Курьер приезжает ко времени, которое вы указали при заказе.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100 text-center">
+              <span class="feature-card__icon">
+                <i class="bi bi-wallet2"></i>
+              </span>
+              <h3 class="feature-card__title">Честная цена</h3>
+              <p class="feature-card__text mb-0">
+                Полноценный ланч из нескольких блюд стоит от 400 рублей.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card h-100 text-center">
+              <span class="feature-card__icon">
+                <i class="bi bi-heart"></i>
+              </span>
+              <h3 class="feature-card__title">Своя кухня</h3>
+              <p class="feature-card__text mb-0">
+                Сами разрабатываем рецепты и следим за качеством каждого блюда.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="cta-section text-white">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <h2 class="cta-section__title">Голодны? Мы уже готовим!</h2>
+            <p class="cta-section__text mb-0">
+              Соберите ланч за пару минут и оформите доставку на удобное время.
+            </p>
+          </div>
+
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-light btn-lg px-4" href="menu.html">Выбрать блюда</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Обратная связь и контакты -->
+    <section class="contact py-5" id="contact">
+      <div class="container py-4">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2 class="section-heading mb-3">Напишите нам</h2>
+            <p class="text-muted mb-4">
+              Ответим на вопросы о доставке, меню и корпоративных заказах.
+            </p>
+
+            <form class="row g-3" action="https://httpbin.org/post" method="post">
+              <div class="col-md-6">
+                <label class="form-label" for="contact-name">Имя</label>
+                <input class="form-control form-control-lg" id="contact-name"
+                       name="name" type="text" placeholder="Иван" required>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="contact-email">Email</label>
+                <input class="form-control form-control-lg" id="contact-email"
+                       name="email" type="email" placeholder="ivan@example.com" required>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="contact-message">Сообщение</label>
+                <textarea class="form-control form-control-lg" id="contact-message"
+                          name="message" rows="4" placeholder="Чем можем помочь?" required></textarea>
+              </div>
+
+              <div class="col-12">
+                <button class="btn btn-accent btn-lg px-4" type="submit">Отправить</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="contact-card">
+              <h2 class="section-heading mb-4">Контакты</h2>
+
+              <p class="contact-card__item">
+                <i class="bi bi-geo-alt"></i>
+                <span>Москва, ул. Прянишникова, 2А</span>
+              </p>
+
+              <p class="contact-card__item">
+                <i class="bi bi-telephone"></i>
+                <a href="tel:+74951234567">+7&nbsp;(495)&nbsp;123&#8209;45&#8209;67</a>
+              </p>
+
+              <p class="contact-card__item">
+                <i class="bi bi-envelope"></i>
+                <a href="mailto:hello@lanchtim.ru">hello@lanchtim.ru</a>
+              </p>
+
+              <p class="contact-card__item">
+                <i class="bi bi-clock"></i>
+                <span>Ежедневно с 7:00 до 23:00</span>
+              </p>
+
+              <p class="contact-card__note mb-0">
+                Для корпоративных заказов от 10 ланчей действуют специальные условия.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer py-4">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-md-6">
+          <p class="mb-0">© 2026 «ЛанчТайм». Доставка бизнес-ланчей в Москве.</p>
+        </div>
+
+        <div class="col-md-6">
+          <ul class="list-inline mb-0 text-md-end">
+            <li class="list-inline-item"><a href="index.html">Главная</a></li>
+            <li class="list-inline-item"><a href="menu.html">Меню</a></li>
+            <li class="list-inline-item"><a href="orders.html">Заказы</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Bootstrap нужен для работы мобильного меню -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
